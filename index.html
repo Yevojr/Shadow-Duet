@@ -7,6 +7,20 @@
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #16181f; }
       canvas { display: block; width: 100%; height: 100%; }
+      /* Line between the two player views */
+      #divider { position: fixed; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: #16181f; }
+      /* Button prompt, centred near the bottom of each player's view */
+      .prompt {
+        position: fixed; bottom: 8%; transform: translateX(-50%);
+        padding: 0.4em 0.9em; border-radius: 0.4em;
+        background: rgba(0, 0, 0, 0.6); color: #fff;
+        font: 600 1.25rem system-ui, sans-serif;
+        display: flex; align-items: center; gap: 0.4em;
+      }
+      .prompt img { width: 2em; height: 2em; }
+      .prompt[hidden] { display: none; }
+      #prompt-p1 { left: 25%; }
+      #prompt-p2 { left: 75%; }
     </style>
     <!-- Same setup as Two Sides: Three.js from a CDN, no build step. Use Live Server. -->
     <script type="importmap">
@@ -19,6 +33,9 @@
   </head>
   <body>
     <canvas id="scene"></canvas>
+    <div id="divider"></div>
+    <div class="prompt" id="prompt-p1" hidden><img alt="" /><span></span></div>
+    <div class="prompt" id="prompt-p2" hidden><img alt="" /><span></span></div>
     <script type="module" src="main.js"></script>
   </body>
 </html>
