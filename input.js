@@ -18,7 +18,7 @@ export const readLeftStick = (playerIndex) => {
 };
 
 // Button numbers in the standard mapping
-export const BUTTON = { CROSS: 0, SQUARE: 2, L3: 10 };
+export const BUTTON = { CROSS: 0, CIRCLE: 1, SQUARE: 2, L3: 10 };
 
 // Remembers which buttons were down last frame, per player, so we can spot a new press
 const wasDown = [{}, {}];

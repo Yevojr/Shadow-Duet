@@ -19,8 +19,25 @@
       }
       .prompt img { width: 2em; height: 2em; }
       .prompt[hidden] { display: none; }
+      #divider[hidden] { display: none; }
       #prompt-p1 { left: 25%; }
       #prompt-p2 { left: 75%; }
+      /* Alignment meter from Two Sides, centred over the split line so both players read the same one */
+      .meter {
+        position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+        width: min(320px, 60%); padding: 10px 12px; border-radius: 10px;
+        background: rgba(15, 17, 23, 0.9); color: #e8e9ee;
+        font-family: system-ui, sans-serif;
+      }
+      .meter[hidden] { display: none; }
+      .meter-top {
+        display: flex; justify-content: space-between; font-size: 12px;
+        text-transform: uppercase; letter-spacing: 0.08em; color: #a4a8b6;
+      }
+      .meter-top b { color: #e8e9ee; font-variant-numeric: tabular-nums; }
+      .meter-track { height: 5px; margin-top: 6px; border-radius: 3px; background: #2d3140; overflow: hidden; }
+      .meter-fill { height: 100%; width: 0; background: linear-gradient(90deg, #ff9a5c, #6ea2ff); }
+      .meter p { margin: 8px 0 0; font-size: 14px; }
     </style>
     <!-- Same setup as Two Sides: Three.js from a CDN, no build step. Use Live Server. -->
     <script type="importmap">
@@ -34,6 +51,11 @@
   <body>
     <canvas id="scene"></canvas>
     <div id="divider"></div>
+    <div class="meter" id="meter" hidden>
+      <div class="meter-top"><span>Alignment</span><b id="meterValue">0%</b></div>
+      <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+      <p id="meterHint"></p>
+    </div>
     <div class="prompt" id="prompt-p1" hidden><img alt="" /><span></span></div>
     <div class="prompt" id="prompt-p2" hidden><img alt="" /><span></span></div>
     <script type="module" src="main.js"></script>
